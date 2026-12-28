@@ -516,20 +516,35 @@ function SpawnPowerUp(location)
 	local new_location = location + Vector(0, 0, 30)
 
 	-- Spawns 2 props for making a cross
-	local powerup_01 = Prop(new_location, Rotator(), "nanos-world::SM_Cube", CollisionType.NoCollision, false, false)
+	local powerup_01 = Prop(new_location, Rotator(), "nanos-world::SM_Cube", {
+		collision_type = CollisionType.NoCollision,
+		gravity_enabled = false,
+		grab_mode = GrabMode.Disabled,
+	})
 	powerup_01:SetScale(Vector(0.75, 0.25, 0.25))
 	powerup_01:SetMaterialColorParameter("Emissive", Color.GREEN * 1)
 
-	local powerup_02 = Prop(new_location, Rotator(), "nanos-world::SM_Cube", CollisionType.NoCollision, false, false)
+	local powerup_02 = Prop(new_location, Rotator(), "nanos-world::SM_Cube", {
+		collision_type = CollisionType.NoCollision,
+		gravity_enabled = false,
+		grab_mode = GrabMode.Disabled,
+	})
 	powerup_02:SetScale(Vector(0.25, 0.25, 0.75))
 	powerup_02:SetMaterialColorParameter("Emissive", Color.GREEN * 1)
 
 	-- Spawns a trigger to activate the power up in a character
-	local trigger = Trigger(new_location, Rotator(), Vector(100), TriggerType.Sphere, false, Color.BLACK, { "Character" })
+	local trigger = Trigger(new_location, Rotator(), Vector(100), {
+		color = Color.BLACK,
+		overlap_only_classes = { "Character" },
+	})
 
 	-- Attaches the PowerUp props, so they get destroyed immediately when trigger is destroyed
-	powerup_01:AttachTo(trigger, AttachmentRule.SnapToTarget, "", 0)
-	powerup_02:AttachTo(trigger, AttachmentRule.SnapToTarget, "", 0)
+	powerup_01:AttachTo(trigger, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
+	powerup_02:AttachTo(trigger, AttachmentRule.SnapToTarget, "", {
+		lifespan_when_detached = 0,
+	})
 
 	-- If a character overlaps it, he gets the power up
 	trigger:Subscribe("BeginOverlap", function(self, object)

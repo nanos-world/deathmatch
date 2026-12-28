@@ -184,11 +184,23 @@ end)
 
 -- Helpers for spawning sounds
 Events.SubscribeRemote("SpawnSound", function(location, sound_asset, is_2D, volume, pitch)
-	Sound(location, sound_asset, is_2D, true, SoundType.SFX, volume, pitch)
+	local options = {
+		volume = volume,
+		pitch = pitch,
+	}
+
+	if (is_2D) then
+		Sound(sound_asset, options)
+	else
+		Sound(location, sound_asset, options)
+	end
 end)
 
 Events.SubscribeRemote("SpawnActionSound", function(location, sound_asset)
-	Sound(location, sound_asset, false, true, SoundType.SFX, 1, 1, 400, 10000, AttenuationFunction.LogReverse)
+	Sound(location, sound_asset, {
+		falloff_distance = 10000,
+		attenuation_function = AttenuationFunction.LogReverse,
+	})
 end)
 
 

@@ -8,12 +8,12 @@ The official nanos world Deathmatch game-mode. Fast-paced free-for-all shooting 
 ## Features
 
 - Free-for-all matches with a full round cycle: **Warm-up → Preparing → Round → Post time**
-- Players respawn with a random weapon from [Default Weapons](https://github.com/nanos-world/nanos-world-weapons)
+- Players respawn with a random weapon from [Default Weapons](https://nanos-world.com/store/packages/default-weapons)
 - **Gun Game** mode: every 2 kills you level up to the next weapon, the first one to finish the list wins
 - **Power-ups** spawned around the map, giving health and ammo
 - **Multi kills** (Double, Triple, Multi, Mega, Ultra, Monster Kill) and **kill streaks** (Killing Spree, Rampage, Dominating, Unstoppable, Godlike)
 - First Blood, countdown and winner announcements with the Unreal Tournament announcer
-- Score feed, hit markers and kill feed powered by [Battlefield Kill UI](https://github.com/gtnardy/nanos-world-battlefield-kill-ui)
+- Score feed, hit markers and kill feed powered by [Battlefield Kill UI](https://nanos-world.com/store/packages/battlefield-kill-ui)
 - Scoreboard (`Tab`), end of match ranking and Steam Leaderboard submission
 - Random time of day every match
 
@@ -24,7 +24,7 @@ Loaded automatically by the game-mode:
 
 - Package: `default-weapons`
 - Package: `battlefield-kill-ui`
-- Asset Pack: `unreal-tournament-announcer`
+- Asset Pack: [Unreal Tournament Announcer](https://nanos-world.com/store/assets/unreal-tournament-announcer)
 
 Works on any map with spawn points.
 
